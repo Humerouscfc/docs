@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
-    "admin:create": "tsx scripts/create-admin.ts",
+    "db:seed": "tsx --env-file=.env prisma/seed.mts",
+    "admin:create": "tsx --env-file=.env scripts/create-admin.mts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

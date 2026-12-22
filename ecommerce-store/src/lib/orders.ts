@@ -3,12 +3,10 @@ import { newToken } from './auth';
 import { loadCart, quoteCart } from './cart';
 import { db } from './db';
 import { sendEmail, sendOrderConfirmation } from './email';
+import { UserError } from './errors';
 import { money } from './format';
 import { createPaymentSession, paymentMode, stripe } from './payments';
 import { appUrl, getSettings } from './settings';
-
-/** An error whose message is safe and useful to show to the person who triggered it. */
-export class UserError extends Error {}
 
 type Tx = Prisma.TransactionClient;
 

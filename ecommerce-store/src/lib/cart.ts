@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { cache } from 'react';
 import { z } from 'zod';
 import { cookieOptions, getUser, newToken } from './auth';
-import { COUNTRY_CODES } from './countries';
+import { COUNTRY_CODES, REGIONS } from './countries';
 import { db, type Db } from './db';
 import { computeTotals, discountPerLine, subtotalOf, type DiscountRule } from './pricing';
 
@@ -20,7 +20,7 @@ export const addressSchema = z.object({
   zip: z.string().trim().min(1, 'Enter a postal code').max(20),
   country: z.string().refine((c) => COUNTRY_CODES.has(c), 'Choose a country'),
   phone: z.string().trim().max(30).default(''),
-});
+}).refine((a) => !REGIONS[a.country] || REGIONS[a.country].some(([code]) => code === a.state), 'Choose a state or province');
 export type AddressData = z.infer<typeof addressSchema>;
 
 const cartInclude = {
