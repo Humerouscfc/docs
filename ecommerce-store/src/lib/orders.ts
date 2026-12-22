@@ -4,7 +4,7 @@ import { loadCart, quoteCart } from './cart';
 import { db } from './db';
 import { sendEmail, sendOrderConfirmation } from './email';
 import { UserError } from './errors';
-import { money } from './format';
+import { money, plural } from './format';
 import { createPaymentSession, paymentMode, stripe } from './payments';
 import { appUrl, getSettings } from './settings';
 
@@ -223,7 +223,7 @@ export async function fulfillOrder(
       where: { id: orderId },
       data: {
         fulfillmentStatus: fulfillmentStatusOf(await tx.orderItem.findMany({ where: { orderId } })),
-        events: { create: { message: `Fulfilled ${units} item(s)${input.trackingNumber ? `, tracking ${input.trackingNumber}` : ''}`, actor } },
+        events: { create: { message: `Shipped ${plural(units, 'item')}${input.trackingNumber ? `, tracking ${input.trackingNumber}` : ''}`, actor } },
       },
     });
   });

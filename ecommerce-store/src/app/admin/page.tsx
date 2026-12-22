@@ -9,6 +9,12 @@ import { getSettings } from '@/lib/settings';
 
 const DAYS = 30;
 
+function niceMax(value: number) {
+  if (value <= 0) return 10_000;
+  const power = 10 ** Math.floor(Math.log10(value));
+  return [1, 2, 4, 5, 10].map((m) => m * power).find((m) => m >= value)!;
+}
+
 export default async function Dashboard() {
   await requireStaff();
   const { currency, lowStockThreshold } = await getSettings();
@@ -43,6 +49,9 @@ export default async function Dashboard() {
   const lastSales = (previous._sum.total ?? 0) - (previous._sum.refundedTotal ?? 0);
   const compare = (now: number, then: number) => (then ? `${now >= then ? 'Up' : 'Down'} ${Math.abs(Math.round(((now - then) / then) * 100))}% on the 30 days before` : 'No earlier sales to compare');
 
+  const max = niceMax(Math.max(...days.map((d) => d.sales)));
+  const compact = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1, trailingZeroDisplay: 'stripIfInteger' }).format(cents / 100);
+
   const mode = paymentMode();
   const setup = [
     ...(mode === 'stripe' ? [] : [mode === 'test' ? 'Payments are in test mode. Orders complete without charging anyone. Add Stripe keys before you open.' : 'Payments are off. Add Stripe keys so customers can check out.']),
@@ -69,7 +78,7 @@ export default async function Dashboard() {
           <div key={label} className="panel"><dt className="text-sm text-muted">{label}</dt><dd className="mt-1 text-2xl font-semibold">{value}</dd>{note && <dd className="mt-1 text-sm text-muted">{note}</dd>}</div>
         ))}
       </dl>
-      <section className="panel mb-5"><h2 className="mb-6 text-base">Sales by day, after refunds</h2><SalesChart days={days} currency={currency} /></section>
+      <section className="panel mb-5"><h2 className="mb-6 text-base">Sales by day, after refunds</h2><SalesChart days={days} currency={currency} max={max} ticks={[compact(max), compact(max / 2), compact(0)]} /></section>
       <div className="grid gap-5 md:grid-cols-2">
         <section className="panel">
           <h2 className="mb-3 text-base">Best sellers</h2>

@@ -31,7 +31,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         <Link className="btn-quiet" href={`/admin/orders/${order.id}/packing-slip`}>Packing slip</Link>
         <Link className="btn-quiet" href={`/orders/${order.token}`}>Customer’s view</Link>
       </PageHead>
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="grid gap-5">
           <section className="panel">
             <ul className="mb-5 divide-y">
@@ -47,7 +47,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                 </li>
               ))}
             </ul>
-            <div className="ml-auto max-w-sm text-sm"><Totals amounts={order} currency={order.currency} discountCode={order.discountCode} refunded={order.refundedTotal} /></div>
+            <div className="ml-auto max-w-sm text-sm"><Totals settled amounts={order} currency={order.currency} discountCode={order.discountCode} refunded={order.refundedTotal} /></div>
           </section>
 
           {toShip.length > 0 && (
@@ -82,7 +82,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
           ))}
 
           {canRefund && (
-            <details className="panel">
+            <details key={order.refundedTotal} className="panel">
               <summary className="font-semibold">Refund</summary>
               <ActionForm action={refundAction} confirm="Issue this refund? It cannot be undone." className="mt-4">
                 {id}

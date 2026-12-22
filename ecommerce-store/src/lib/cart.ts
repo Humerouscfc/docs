@@ -40,6 +40,11 @@ export async function useCartToken(token: string) {
   (await cookies()).set(COOKIE, token, cookieOptions(CART_DAYS));
 }
 
+/** Carts hold an email and address, so signing out must not leave one behind on a shared computer. It returns at the next sign-in. */
+export async function forgetCart() {
+  (await cookies()).delete(COOKIE);
+}
+
 /** Only callable from actions and route handlers, because it may set a cookie. */
 export async function getOrCreateCart() {
   const existing = await getCart();

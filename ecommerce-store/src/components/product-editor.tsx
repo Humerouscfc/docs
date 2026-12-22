@@ -120,8 +120,8 @@ export function ProductEditor({ id, product, types, vendors }: { id: string | nu
 
   const cell = 'input min-h-9 px-2 py-1 text-sm';
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[1fr_18rem]">
-      <div className="grid min-w-0 gap-5">
+    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="grid min-w-0 grid-cols-1 gap-5">
         <section className="panel grid gap-4">
           <label className="field">Title<input className="input" value={p.title} onChange={(e) => set('title', e.target.value)} /></label>
           <label className="field"><span>Description <span className="text-muted">(Markdown or HTML)</span></span><textarea className="input" rows={8} value={p.description} onChange={(e) => set('description', e.target.value)} /></label>

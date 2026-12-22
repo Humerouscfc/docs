@@ -52,7 +52,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           ))}
         </ul>
         <div className="grid gap-8">
-          <Totals amounts={order} currency={order.currency} discountCode={order.discountCode} refunded={order.refundedTotal} />
+          <Totals settled amounts={order} currency={order.currency} discountCode={order.discountCode} refunded={order.refundedTotal} />
           <div><h2 className="mb-2 text-base">Address</h2><AddressLines address={{ ...address, country: countryName(address.country) }} /></div>
         </div>
       </div>

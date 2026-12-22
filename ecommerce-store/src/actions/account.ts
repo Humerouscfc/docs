@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { attempt, fields, text, type FormState } from '@/lib/action';
 import { createSession, destroySession, hashToken, newToken, requireUser, safeNext } from '@/lib/auth';
-import { addressSchema, attachCartToUser } from '@/lib/cart';
+import { addressSchema, attachCartToUser, forgetCart } from '@/lib/cart';
 import { db } from '@/lib/db';
 import { sendEmail } from '@/lib/email';
 import { UserError } from '@/lib/errors';
@@ -49,6 +49,7 @@ export async function login(_: FormState, form: FormData) {
 
 export async function logout() {
   await destroySession();
+  await forgetCart();
   redirect('/');
 }
 

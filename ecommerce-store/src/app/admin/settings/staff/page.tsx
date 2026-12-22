@@ -14,7 +14,7 @@ export default async function Staff() {
   return (
     <>
       <SettingsHead current="Staff and email" />
-      <div className="grid max-w-3xl gap-5">
+      <div className="grid max-w-3xl grid-cols-1 gap-5">
         <Table head={['Name', 'Email', 'Access', '']} empty="">
           {staff.map((s) => (
             <tr key={s.id}><td>{s.name}</td><td>{s.email}</td><td>{s.role === 'OWNER' ? 'Owner, everything' : 'Staff, no settings'}</td>

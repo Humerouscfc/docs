@@ -17,7 +17,7 @@ export default async function Customer({ params }: { params: Promise<{ id: strin
   return (
     <>
       <PageHead title={customer.name} back={{ href: '/admin/customers', label: 'Customers' }} />
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <Table head={['Order', 'Date', 'Payment', 'Delivery', { label: 'Total', right: true }]} empty="No orders yet.">
           {customer.orders.map((o) => (
             <tr key={o.id}>

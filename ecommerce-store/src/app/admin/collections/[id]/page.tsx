@@ -20,7 +20,7 @@ export default async function EditCollection({ params }: { params: Promise<{ id:
       <PageHead title={collection?.title ?? 'New collection'} back={{ href: '/admin/collections', label: 'Collections' }}>
         {collection && <ActionForm action={deleteCollection} confirm={`Delete ${collection.title}? Its products stay in the store.`}><input type="hidden" name="id" value={collection.id} /><Submit className="btn-quiet text-bad">Delete</Submit></ActionForm>}
       </PageHead>
-      <ActionForm action={saveCollection} className="grid max-w-3xl gap-5">
+      <ActionForm action={saveCollection} className="grid max-w-3xl grid-cols-1 gap-5">
         <input type="hidden" name="id" value={collection?.id ?? ''} />
         <section className="panel grid gap-4">
           <label className="field">Title<input name="title" className="input" defaultValue={collection?.title} required /></label>

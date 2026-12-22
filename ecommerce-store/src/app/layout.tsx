@@ -3,6 +3,9 @@ import type { CSSProperties } from 'react';
 import { appUrl, getSettings } from '@/lib/settings';
 import './globals.css';
 
+// Settings live in the database, so nothing under this layout may be frozen at build time.
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(): Promise<Metadata> {
   const { storeName, tagline } = await getSettings();
   return {

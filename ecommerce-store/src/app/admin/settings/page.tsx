@@ -14,7 +14,7 @@ export default async function Settings() {
   return (
     <>
       <SettingsHead current="Store" />
-      <ActionForm action={saveSettings} className="grid max-w-3xl gap-5">
+      <ActionForm action={saveSettings} className="grid max-w-3xl grid-cols-1 gap-5">
         <section className="panel grid gap-4 sm:grid-cols-2">
           <label className="field">Store name<input name="storeName" className="input" defaultValue={s.storeName} required /></label>
           <label className="field">Tagline<input name="tagline" className="input" defaultValue={s.tagline} /></label>

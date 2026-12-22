@@ -14,7 +14,7 @@ export default async function Taxes() {
   return (
     <>
       <SettingsHead current="Taxes" />
-      <div className="grid max-w-3xl gap-5">
+      <div className="grid max-w-3xl grid-cols-1 gap-5">
         <p className="text-sm text-muted">Tax is added to your prices at checkout. A state or province rate replaces the country rate. Rates here are the ones you enter: check with an accountant about where you need to collect.</p>
         <Table head={['Where', 'Name', { label: 'Rate', right: true }, 'On shipping', '']} empty="No tax is being charged.">
           {rates.map((r) => (

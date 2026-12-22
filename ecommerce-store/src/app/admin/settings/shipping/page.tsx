@@ -31,7 +31,7 @@ export default async function Shipping() {
   return (
     <>
       <SettingsHead current="Shipping" />
-      <div className="grid max-w-3xl gap-5">
+      <div className="grid max-w-3xl grid-cols-1 gap-5">
         {zones.map((z) => (
           <section key={z.id} className="panel">
             <div className="flex justify-between gap-4">

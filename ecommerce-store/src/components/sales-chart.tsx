@@ -6,24 +6,17 @@ import { money } from '@/lib/format';
 type Day = { day: string; sales: number; orders: number };
 const label = (day: string) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(day));
 
-function niceMax(value: number) {
-  if (value <= 0) return 10_000;
-  const power = 10 ** Math.floor(Math.log10(value));
-  return [1, 2, 4, 5, 10].map((m) => m * power).find((m) => m >= value)!;
-}
-
-export function SalesChart({ days, currency }: { days: Day[]; currency: string }) {
+/** `ticks` arrive formatted because compact currency text differs between Node and browsers, which breaks hydration. */
+export function SalesChart({ days, currency, max, ticks }: { days: Day[]; currency: string; max: number; ticks: [top: string, middle: string, bottom: string] }) {
   const [active, setActive] = useState<number | null>(null);
-  const max = niceMax(Math.max(...days.map((d) => d.sales)));
-  const compact = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1 }).format(cents / 100);
   const day = active == null ? null : days[active];
 
   return (
     <figure>
       <div className="relative ml-12 h-56" onPointerLeave={() => setActive(null)}>
-        {[1, 0.5, 0].map((t) => (
-          <div key={t} className="absolute inset-x-0 border-t" style={{ top: `${(1 - t) * 100}%` }}>
-            <span className="absolute -left-12 -translate-y-1/2 text-xs tabular-nums text-muted">{compact(max * t)}</span>
+        {ticks.map((tick, i) => (
+          <div key={i} className="absolute inset-x-0 border-t" style={{ top: `${i * 50}%` }}>
+            <span className="absolute -left-12 -translate-y-1/2 text-xs tabular-nums text-muted">{tick}</span>
           </div>
         ))}
         <div className="absolute inset-0 flex">

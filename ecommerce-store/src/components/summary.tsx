@@ -3,7 +3,7 @@ import { money } from '@/lib/format';
 
 type Amounts = Pick<Quote, 'subtotal' | 'discountTotal' | 'shippingTotal' | 'taxTotal' | 'total' | 'giftCardTotal'>;
 
-export function Totals({ amounts, currency, discountCode, shippingKnown = true, refunded = 0 }: { amounts: Amounts; currency: string; discountCode?: string | null; shippingKnown?: boolean; refunded?: number }) {
+export function Totals({ amounts, currency, discountCode, shippingKnown = true, settled, refunded = 0 }: { amounts: Amounts; currency: string; discountCode?: string | null; shippingKnown?: boolean; settled?: boolean; refunded?: number }) {
   const row = (label: string, value: string, className = '') => (
     <div className={`flex justify-between gap-4 ${className}`}><dt>{label}</dt><dd className="tabular-nums">{value}</dd></div>
   );
@@ -15,7 +15,7 @@ export function Totals({ amounts, currency, discountCode, shippingKnown = true, 
       {row('Tax', shippingKnown ? money(amounts.taxTotal, currency) : 'Calculated at checkout')}
       {row('Total', money(amounts.total, currency), 'border-t pt-3 text-lg font-bold')}
       {amounts.giftCardTotal > 0 && row('Gift card', `-${money(amounts.giftCardTotal, currency)}`)}
-      {amounts.giftCardTotal > 0 && row('Left to pay', money(amounts.total - amounts.giftCardTotal, currency), 'font-bold')}
+      {amounts.giftCardTotal > 0 && row(settled ? 'Other payment' : 'Left to pay', money(amounts.total - amounts.giftCardTotal, currency), 'font-bold')}
       {refunded > 0 && row('Refunded', `-${money(refunded, currency)}`)}
     </dl>
   );
