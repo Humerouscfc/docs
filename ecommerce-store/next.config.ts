@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
+  agentRules: false,
   turbopack: { root: __dirname },
   experimental: { serverActions: { bodySizeLimit: '8mb' } },
   async headers() {

@@ -115,7 +115,7 @@ await db.collection.create({
   },
 });
 await db.collection.create({ data: { handle: 'gifts', title: 'Gifts', description: 'Small things that are easy to wrap.', imageUrl: img('candle-fig'), position: 1, autoTag: 'gifts' } });
-await db.collection.create({ data: { handle: 'ceramics', title: 'Ceramics', description: 'Stoneware for drinking, eating and flowers.', imageUrl: img('vase-pink'), position: 2, autoTag: 'ceramic' } });
+await db.collection.create({ data: { handle: 'ceramics', title: 'Ceramics', description: 'Stoneware for drinking, eating and flowers.', imageUrl: img('bowls'), position: 2, autoTag: 'ceramic' } });
 
 await db.shippingZone.create({
   data: { name: 'United States', countries: ['US'], rates: { create: [
@@ -137,7 +137,7 @@ await db.content.createMany({
     page('privacy', 'Privacy policy', 'This is sample text. Add your own privacy policy before you open.'),
     page('terms', 'Terms of service', 'This is sample text. Add your own terms before you open.'),
     {
-      kind: 'POST', handle: 'three-stems', title: 'Three stems are enough', published: true, imageUrl: img('vase-ink'), author: 'The shop',
+      kind: 'POST', handle: 'three-stems', title: 'Three stems are enough', published: true, imageUrl: img('journal-vase'), author: 'The shop',
       excerpt: 'A narrow-necked vase does most of the arranging for you.',
       body: 'You do not need a bouquet. Pick three stems of different heights, strip the leaves below the waterline, and let the neck of the vase hold them apart.\n\n## Keep them going\n\nTrim a centimetre off the ends every other day and change the water when you do.',
     },

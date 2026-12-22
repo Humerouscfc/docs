@@ -1,13 +1,13 @@
-const CODES =
-  'US CA GB AU NZ IE DE FR ES IT NL BE AT CH SE NO DK FI PT PL CZ GR HU RO BG HR SI SK EE LV LT LU MT CY IS JP KR SG HK TW MY TH PH ID VN IN AE SA IL TR ZA EG MA NG KE GH MX BR AR CL CO PE UY CR PA'.split(' ');
-
-const names = new Intl.DisplayNames('en', { type: 'region' });
-
-export const COUNTRIES = CODES.map((code) => ({ code, name: names.of(code) ?? code }));
-export const COUNTRY_CODES = new Set(CODES);
-export const countryName = (code: string) => (code === '*' ? 'Everywhere else' : (names.of(code) ?? code));
-
 const list = (text: string) => text.split(',').map((entry) => entry.split(':') as [string, string]);
+
+// Spelled out rather than taken from Intl.DisplayNames, whose wording differs between Node and browsers and breaks hydration.
+export const COUNTRIES = list(
+  'US:United States,CA:Canada,GB:United Kingdom,AU:Australia,NZ:New Zealand,AR:Argentina,AT:Austria,BE:Belgium,BR:Brazil,BG:Bulgaria,CL:Chile,CO:Colombia,CR:Costa Rica,HR:Croatia,CY:Cyprus,CZ:Czechia,DK:Denmark,EG:Egypt,EE:Estonia,FI:Finland,FR:France,DE:Germany,GH:Ghana,GR:Greece,HK:Hong Kong,HU:Hungary,IS:Iceland,IN:India,ID:Indonesia,IE:Ireland,IL:Israel,IT:Italy,JP:Japan,KE:Kenya,LV:Latvia,LT:Lithuania,LU:Luxembourg,MY:Malaysia,MT:Malta,MX:Mexico,MA:Morocco,NL:Netherlands,NG:Nigeria,NO:Norway,PA:Panama,PE:Peru,PH:Philippines,PL:Poland,PT:Portugal,RO:Romania,SA:Saudi Arabia,SG:Singapore,SK:Slovakia,SI:Slovenia,ZA:South Africa,KR:South Korea,ES:Spain,SE:Sweden,CH:Switzerland,TW:Taiwan,TH:Thailand,TR:Turkey,AE:United Arab Emirates,UY:Uruguay,VN:Vietnam',
+).map(([code, name]) => ({ code, name }));
+
+const names = new Map(COUNTRIES.map((c) => [c.code, c.name]));
+export const COUNTRY_CODES = new Set(names.keys());
+export const countryName = (code: string) => (code === '*' ? 'Everywhere else' : (names.get(code) ?? code));
 
 /** Countries where tax depends on the region, so it is picked from a list rather than typed. */
 export const REGIONS: Record<string, [code: string, name: string][]> = {
